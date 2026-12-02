@@ -51,3 +51,9 @@ Apache License 2.0, copyright 2026 Daniel Mehditash. See [`LICENSE`](LICENSE) an
 ## Citing and security
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff). To report a vulnerability, see [`SECURITY.md`](SECURITY.md).
+
+### Post-defense H2 sensitivity check
+
+After fetching the locked inputs, run `python3 sensitivity/run_h2.py --inputs research-data --out h2-sensitivity` with a fresh output directory. The runner applies the provided four-line filter to a temporary copy of the research package so the original code and cited run identity remain unchanged. It excludes mapped VCDB records whose `plus.sub_source` is exactly `priority` (46) or `phidbr` (16) before any split or bootstrap, leaving 257 of 319. Each exclusion is recorded in the output selection ledger.
+
+At 25% of remaining modules, the original in-sample comparison was 19 better, 17 tied, 0 worse; the filtered comparison was 20 better, 16 tied, 0 worse. Both held-out comparisons were 18/18/0. These are model coverage gaps, not breach outcomes or a correction for disclosure bias.
