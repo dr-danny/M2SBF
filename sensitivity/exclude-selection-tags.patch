@@ -1,0 +1,15 @@
+diff --git a/research/inputs.py b/research/inputs.py
+index d706c21..31223cb 100644
+--- a/research/inputs.py
++++ b/research/inputs.py
+@@ -988,6 +988,10 @@ def process_vcdb_records(
+         if not credits:
+             row["reason"] = "no_credited_technique"
+             continue
++        sub_source = row["_data"].get("plus", {}).get("sub_source")
++        if sub_source in ("priority", "phidbr"):
++            row["reason"] = "sensitivity_excluded_" + sub_source
++            continue
+         row["reason"] = "eligible"
+         records.append(
+             {
