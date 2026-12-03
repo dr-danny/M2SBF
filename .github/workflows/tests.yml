@@ -70,3 +70,10 @@ jobs:
           assert a["semantic_output_sha256"] == "50e6af0f863a640255b1122fd9da9af53bf2cd60580b9497f82a80f05f1a57bc", a["semantic_output_sha256"]
           print("matches the praxis-cited run")
           PY
+
+      - name: Post-defense H2 sensitivity check reproduces
+        run: |
+          python sensitivity/run_h2.py --inputs research-data --out h2-sensitivity-a
+          python sensitivity/run_h2.py --inputs research-data --out h2-sensitivity-b
+          diff -r h2-sensitivity-a h2-sensitivity-b
+          git diff --exit-code -- research
